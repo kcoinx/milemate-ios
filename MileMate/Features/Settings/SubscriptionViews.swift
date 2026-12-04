@@ -100,6 +100,11 @@ struct ProPaywallView: View {
             .onChange(of: purchaseManager.hasProAccess) { _, hasPro in
                 if hasPro { dismiss() }
             }
+            .task {
+                if purchaseManager.monthlyProduct == nil || purchaseManager.lifetimeProduct == nil {
+                    await purchaseManager.loadProducts()
+                }
+            }
             .alert(
                 purchaseManager.presentedAlertTitle,
                 isPresented: Binding(

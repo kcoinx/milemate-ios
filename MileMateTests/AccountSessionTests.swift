@@ -473,6 +473,19 @@ final class AccountSessionTests: XCTestCase {
         XCTAssertNotNil(purchaseManager.errorMessage)
     }
 
+    func testReleaseBundleContainsAppStoreConnectProductIdentifiers() throws {
+        let configuration = try XCTUnwrap(StoreKitProductConfiguration.fromBundle())
+
+        XCTAssertEqual(
+            configuration.monthlyProductID,
+            "com.fikrutibebe.milemate.pro.monthly"
+        )
+        XCTAssertEqual(
+            configuration.lifetimeProductID,
+            "com.fikrutibebe.milemate.pro.lifetime"
+        )
+    }
+
     func testFailedRestorePreservesVerifiedMonthlyEntitlement() async {
         let expiration = Date.now.addingTimeInterval(86_400)
         let harness = StoreKitEntitlementHarness(
